@@ -48,3 +48,16 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+# Intent to open video player from app
+
+```bash
+adb shell am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "https://www.purushotham.dev/VideoRoom?videoUrl=https://www.purushotham.dev/broadchurch.mp4" com.purushotham11.diskbabuvideo
+```
+
+# to get sha_256
+
+```bash
+gradlew signingReport
+
+```

@@ -1,0 +1,66 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+  repositories {
+    google()
+    mavenCentral()
+  }
+  dependencies {
+    classpath('com.android.tools.build:gradle')
+    classpath('com.facebook.react:react-native-gradle-plugin')
+    classpath('org.jetbrains.kotlin:kotlin-gradle-plugin')
+  }
+}
+
+def reactNativeAndroidDir = new File(
+  providers.exec {
+    workingDir(rootDir)
+    commandLine("node", "--print", "require.resolve('react-native/package.json')")
+  }.standardOutput.asText.get().trim(),
+  "../android"
+)
+
+allprojects {
+  repositories {
+    maven {
+      // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
+      url(reactNativeAndroidDir)
+    }
+
+    google()
+    mavenCentral()
+    maven { url 'https://www.jitpack.io' }
+    maven {
+            url 'https://android-sdk.aatkit.com/maven/'
+        }
+        maven { url "https://s3.amazonaws.com/smaato-sdk-releases/" } //Smaato repository
+        maven { url 'https://packagecloud.io/smartadserver/android/maven2' } // SmartAdServer repository
+        maven { url 'https://verve.jfrog.io/artifactory/verve-gradle-release' } //PubNative repository
+        maven { //ironSource repository
+            url 'https://android-sdk.is.com/'
+        }
+        maven { //Ogury repository
+            url 'https://maven.ogury.co'
+        }
+        maven { //GraviteRTB repository
+            url 'https://android-sdk-rtb.gravite.net/maven'
+        }
+        maven { //Mintegral repository
+            url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea"
+        }
+        maven {
+            url  "https://teads.jfrog.io/artifactory/SDKAndroid-maven-prod"
+        }
+        maven { url "https://aa-sdk.s3-eu-west-1.amazonaws.com/android_repo" }
+        maven { // SFBX CMP
+            url "https://artifactory.datalf.chat/artifactory/app-consent-v2-release"
+        }
+        maven {
+            url "https://maven.display.io/"
+        }
+
+  }
+}
+
+apply plugin: "expo-root-project"
+apply plugin: "com.facebook.react.rootproject"

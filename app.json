@@ -16,7 +16,30 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_MEDIA_LOCATION"
+      ],
+      "package": "com.purushotham11.diskbabuvideo",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "www.purushotham.dev",
+              "pathPrefix": "/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -33,10 +56,55 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos.",
+          "savePhotosPermission": "Allow $(PRODUCT_NAME) to save photos.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      [
+        "expo-video",
+        {
+          "supportsBackgroundPlayback": true,
+          "supportsPictureInPicture": true
+        }
+      ],
+      // [
+      //   "react-native-google-mobile-ads",
+      //   {
+      //     "androidAppId": "ca-app-pub-6815412563011077~8583295469",
+      //     "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+      //     "userTrackingUsageDescription": "This identifier will be used to deliver personalized ads to you."
+      //   }
+      // ],
+      [
+        "@addapptr/react-native-aatkit",
+        {
+          "androidAdMobAppId": "ca-app-pub-000000000000000~0000000000",
+          "iosAdMobAppId": "ca-app-pub-000000000000000~0000000000"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          }
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "9d35ec0b-8669-4748-8a63-d690845dac2b"
+      }
+    },
+    "owner": "purushotham11"
   }
 }
